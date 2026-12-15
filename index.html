@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b33">
+  <meta name="description" content="Dashboard meteo per confrontare più città e previsioni fino a cinque giorni.">
+  <title>Atmos — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark">a</span><span>atmos<span class="brand-dot">.</span></span></a>
+      <div class="header-right"><span class="live-dot"></span><span>DATI METEO LIVE</span><span class="header-date" id="today-label"></span></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">IL TEMPO, A COLPO D'OCCHIO</p>
+        <h1>Il mondo fuori,<br><em>come sarà?</em></h1>
+        <p class="hero-subtitle">Tieni d'occhio le tue città. Condizioni attuali e previsioni, tutto in un unico posto.</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="sun-core">☀</div><span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span></div>
+    </section>
+
+    <section class="add-panel" aria-labelledby="add-title">
+      <div class="add-heading">
+        <div><p class="kicker">LA TUA DASHBOARD</p><h2 id="add-title">Aggiungi una località</h2></div>
+        <span class="city-limit" id="city-counter">0 <span>/ 8 città</span></span>
+      </div>
+      <form id="city-form" class="search-form" autocomplete="off">
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="city-input">Cerca una città</label>
+          <input id="city-input" type="search" placeholder="Cerca una città, es. Milano o Tokyo" maxlength="80" required>
+          <button type="submit" id="add-city-button"><span>Aggiungi città</span><b aria-hidden="true">↗</b></button>
+        </div>
+      </form>
+      <div class="search-feedback" id="global-status" role="status" aria-live="polite">Cerca una città per iniziare. Puoi aggiungerne fino a 8.</div>
+      <div class="suggestions" id="suggestions" hidden></div>
+    </section>
+
+    <section class="results-heading">
+      <div><p class="kicker">PANORAMICA</p><h2>Le tue città <span class="result-count" id="result-count">0</span></h2></div>
+      <span class="forecast-note">Previsioni fino a 5 giorni</span>
+    </section>
+
+    <section id="city-list" class="city-list" aria-label="Previsioni meteo delle città">
+      <div class="welcome-state" id="empty-state">
+        <div class="welcome-art" aria-hidden="true"><span>☁</span><b>☀</b></div>
+        <h3>La tua finestra sul mondo</h3>
+        <p>Aggiungi la prima città per vedere temperatura, umidità e probabilità di pioggia.</p>
+      </div>
+    </section>
+
+    <footer><span>ATMOS WEATHER</span><span>Previsioni fornite da <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+  </main>
+</body>
+</html>
